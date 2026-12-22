@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面包拼豆</title><style>
+:root{--cell:20px}*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#26262b;color:#e8e8e8;display:flex;height:100vh}
+#side{width:300px;min-width:300px;background:#1c1c20;padding:16px;overflow-y:auto}
+#side h1{font-size:18px;margin:0 0 4px}#meta{font-size:12px;color:#9a9aa2;margin-bottom:12px;line-height:1.7}
+#bar{height:10px;background:#3a3a42;border-radius:5px;overflow:hidden;margin:8px 0}
+#barin{height:100%;width:0%;background:#4caf7d;transition:width .15s}
+.lg{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;margin:2px 0;font-size:13px}
+.lg:hover{background:#2a2a31}.lg .sw{width:22px;height:22px;border-radius:4px;border:1px solid #0006;flex:none}
+.lg .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg .ct{color:#9a9aa2;font-variant-numeric:tabular-nums}.lg.ok{opacity:.4}
+button{background:#3a3a42;color:#e8e8e8;border:0;border-radius:6px;padding:6px 10px;margin:4px 4px 0 0;font-size:12px;cursor:pointer}
+#board{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:20px}
+#grid{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));background:#fff;box-shadow:0 4px 24px #0008}
+.c{width:var(--cell);height:var(--cell);border:1px solid #0002;display:flex;align-items:center;justify-content:center;
+font-size:calc(var(--cell)*.5);font-weight:600;cursor:pointer;user-select:none;position:relative}
+.c.e{background:#fff}.c.z{opacity:.30}
+.c.z::before,.c.z::after{content:'';position:absolute;left:12%;right:12%;top:47%;height:2px;background:#c0392b;border-radius:1px}
+.c.z::before{transform:rotate(45deg)}.c.z::after{transform:rotate(-45deg)}
+#grid.nosym .c{color:transparent}
+</style></head><body>
+<div id="side"><h1>面包拼豆</h1><div id="meta"></div>
+<div id="bar"><div id="barin"></div></div><div id="pct" style="font-size:13px;margin-bottom:10px"></div>
+<div id="legend"></div>
+<button onclick="clr()">清除进度</button><button onclick="tog()">显示/隐藏符号</button>
+<button onclick="zoom(-2)">−</button><button onclick="zoom(2)">＋</button>
+</div><div id="board"><div id="grid"></div></div>
+<script>
+const D={"gw": 29, "gh": 20, "total": 302, "key": "面包拼豆-29x20-302", "meta": "29×20 · 实物约 14.5×10.0 cm（5mm 豆）· perler色板 · 共 302 颗<br>点击格子标记已摆放，进度自动保存在本机。", "cells": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "2", "5", "5", "5", "2", "2", "2", "2", "5", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "3", "3", "5", "2", "2", "2", "2", "2", "7", "2", "5", "5", "2", "5", "3", "3", "3", "", "", "", "", "", "", "", "", "", "", "3", "3", "3", "", "2", "2", "2", "2", "7", "7", "7", "7", "2", "2", "2", "5", "3", "4", "5", "3", "3", "", "", "", "", "", "", "", "6", "6", "4", "", "2", "2", "2", "7", "", "", "", "", "7", "7", "7", "2", "2", "4", "", "4", "", "3", "3", "", "", "", "", "3", "4", "", "", "", "2", "2", "2", "2", "2", "", "", "", "", "5", "7", "7", "7", "2", "", "1", "4", "4", "3", "3", "", "", "", "3", "3", "", "", "", "2", "2", "2", "2", "7", "", "", "", "", "", "", "7", "7", "7", "2", "1", "7", "7", "4", "3", "4", "3", "", "", "3", "", "", "", "6", "5", "5", "2", "2", "7", "", "", "", "", "", "", "7", "7", "7", "7", "2", "7", "7", "4", "3", "3", "3", "", "3", "4", "", "", "", "6", "6", "8", "8", "8", "5", "5", "", "", "", "", "5", "7", "7", "7", "7", "2", "7", "7", "4", "3", "3", "3", "", "3", "3", "", "", "", "6", "6", "8", "8", "8", "8", "5", "5", "6", "5", "5", "8", "7", "7", "7", "7", "2", "", "", "4", "4", "3", "3", "", "3", "3", "", "", "", "6", "6", "6", "6", "8", "8", "8", "8", "8", "8", "8", "8", "8", "8", "8", "8", "8", "5", "4", "3", "3", "3", "", "", "3", "3", "", "", "", "4", "6", "6", "6", "6", "6", "5", "8", "8", "8", "8", "8", "8", "8", "8", "8", "8", "6", "1", "1", "3", "3", "", "", "3", "3", "", "", "", "4", "4", "4", "6", "6", "6", "6", "6", "6", "6", "8", "8", "8", "8", "8", "6", "6", "6", "1", "1", "3", "", "", "", "3", "", "3", "", "", "", "", "4", "4", "4", "6", "6", "6", "6", "6", "6", "6", "6", "6", "6", "6", "6", "6", "", "1", "1", "", "", "", "3", "3", "3", "3", "", "", "", "", "1", "1", "", "", "4", "4", "4", "5", "5", "5", "5", "5", "5", "5", "5", "", "", "1", "1", "", "", "", "3", "1", "3", "", "", "", "", "", "1", "1", "", "", "", "", "", "", "5", "5", "5", "5", "", "", "", "", "", "1", "1", "", "", "", "3", "3", "", "", "", "", "", "1", "1", "1", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "1", "1", "", "", "", "", "", "", "3", "3", "", "", "", "1", "1", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "1", "1", "", "", "", "", "", "", "", "3", "3", "4", "", "1", "1", "1", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "1", "", "", "", "", "", "", "", "", "", "", "", "", "1", "1", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""], "legend": [{"s": "1", "hex": "#7E5446", "fg": "#fff", "code": "P78", "name": "Gingerbread", "n": 32}, {"s": "2", "hex": "#DA8B2C", "fg": "#111", "code": "P77", "name": "Honey", "n": 40}, {"s": "3", "hex": "#9998AF", "fg": "#111", "code": "P79", "name": "Thistle", "n": 58}, {"s": "4", "hex": "#AC9A7B", "fg": "#111", "code": "P102", "name": "Mocha", "n": 26}, {"s": "5", "hex": "#C9A385", "fg": "#111", "code": "P10", "name": "Fawn", "n": 34}, {"s": "6", "hex": "#C5AC90", "fg": "#111", "code": "P43", "name": "Tan", "n": 41}, {"s": "7", "hex": "#FBB146", "fg": "#111", "code": "P49", "name": "Cheddar", "n": 35}, {"s": "8", "hex": "#E5BE9E", "fg": "#111", "code": "P67", "name": "Sand", "n": 36}]},G=document.getElementById('grid');
+document.documentElement.style.setProperty('--cols',D.gw);
+const K='bead-'+D.key, hex={}, fg={};
+D.legend.forEach(l=>{hex[l.s]=l.hex;fg[l.s]=l.fg});
+let done=new Set(JSON.parse(localStorage.getItem(K)||'[]'));
+D.cells.forEach((s,i)=>{
+  const el=document.createElement('div');
+  el.className='c'+(s?'':' e')+(done.has(i)?' z':'');
+  if(s){el.style.background=hex[s];el.style.color=fg[s];el.textContent=s}
+  el.onclick=()=>{if(!s)return;done.has(i)?done.delete(i):done.add(i);
+    el.classList.toggle('z');localStorage.setItem(K,JSON.stringify([...done]));upd()};
+  G.appendChild(el)});
+const LEG=document.getElementById('legend');
+D.legend.forEach(l=>{
+  const r=document.createElement('div');r.className='lg';r.dataset.s=l.s;
+  r.innerHTML=`<div class="sw" style="background:${l.hex}"></div>
+  <div class="nm">${l.s} ${l.code?'· '+l.code+' ':''}${l.name||''}</div><div class="ct"></div>`;
+  LEG.appendChild(r)});
+function upd(){
+  const t={};let p=0;
+  D.cells.forEach((s,i)=>{if(s){t[s]=(t[s]||0)+(done.has(i)?1:0);if(done.has(i))p++}});
+  document.getElementById('barin').style.width=(100*p/D.total)+'%';
+  document.getElementById('pct').textContent=`已摆 ${p} / ${D.total} 颗（${(100*p/D.total).toFixed(1)}%）`;
+  document.querySelectorAll('.lg').forEach(r=>{
+    const s=r.dataset.s,n=D.legend.find(l=>l.s===s).n;
+    r.querySelector('.ct').textContent=`${t[s]||0}/${n}`;
+    r.classList.toggle('ok',(t[s]||0)>=n)});
+}
+function clr(){done.clear();localStorage.removeItem(K);
+  document.querySelectorAll('.c.z').forEach(e=>e.classList.remove('z'));upd()}
+function tog(){G.classList.toggle('nosym')}
+function zoom(d){const c=Math.min(48,Math.max(8,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cell'))+d));
+  document.documentElement.style.setProperty('--cell',c+'px')}
+document.getElementById('meta').innerHTML=D.meta;
+upd();
+</script></body></html>
