@@ -1,6 +1,6 @@
 interface:
   display_name: "拼豆图纸生成器"
   short_description: "将图片、像素画和图案稳定转换成可制作的编号拼豆稿纸"
-  default_prompt: "Use $bead-pattern-maker to convert this image into a clear, printable bead pattern sheet."
+  default_prompt: "Use $pindou-maker to convert this image into a clear, printable bead pattern sheet."
 policy:
   allow_implicit_invocation: true

@@ -5,7 +5,7 @@
 [![用 skills.sh 安装](https://img.shields.io/badge/install-npx%20skills%20add-blue)](https://skills.sh)
 
 ```bash
-npx skills add cup-code/bead-pattern-maker
+npx skills add cup-code/pindou-maker
 ```
 
 ## 你会得到什么

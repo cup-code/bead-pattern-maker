@@ -1,9 +1,9 @@
 ---
-name: bead-pattern-maker
-description: Use when converting photos, illustrations, pixel art, logos, or isolated visual elements into printable fuse-bead or Perler-bead pattern sheets with real bead colors, counts, and similarity scoring.
+name: pindou-maker
+description: Use when converting photos, illustrations, pixel art, logos, or isolated visual elements into printable fuse-bead or Perler-bead pattern sheets with real bead colors, counts, and similarity scoring. 拼豆图纸生成器：把照片、插画、像素画、Logo 转成可打印、可拼搭的拼豆（Perler / Hama / Artkal / MARD）图纸，带真实色号、每色颗数、实物尺寸和相似度评分。用户提到拼豆图纸、拼豆图案、fuse beads、perler beads、bead pattern 时使用。
 ---
 
-# Bead Pattern Maker
+# pindou-maker
 
 Create accurate, buildable bead-pattern sheets from user images.
 
