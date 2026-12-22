@@ -1,4 +1,4 @@
-# Bead Pattern Maker 🧶
+# 拼豆图纸生成器
 
 Turn photos, pixel art, logos, and handwriting into **printable, buildable fuse-bead (Perler / 拼豆) pattern sheets** — with real purchasable bead codes, bead counts, physical sizing, and a measured similarity score.
 
@@ -13,15 +13,12 @@ npx skills add cup-code/bead-pattern-maker
 | Output | Description |
 |---|---|
 | **Symbol sheet** (the deliverable) | Printable grid with one symbol per bead color, ruler lines (bold every 10), center arrows, and a legend with bead codes, names, and exact counts |
-| Optional: **Round-bead preview** (`--preview`) | A simulation of what the ironed piece will actually look like (beads are circles with holes — not squares) |
 | Optional: **Shopping list CSV** (`--shopping-list`) | Excel-friendly purchasing list: symbol, brand code, color name, hex, count — exactly what to buy |
 | Optional: **On-screen placement view** (`--html`) | Self-contained interactive HTML: put the pegboard next to your screen, click cells as you place beads; per-color and total progress persist automatically |
 | **Fidelity report** | Finished bead face vs the original at a fixed size: outlier share ≤ 4% excellent · ≤ 8% acceptable · > 8% features are being lost. Tells you whether the bottleneck is grid size or color count |
 | **Structure warnings** | Flags fragile 1-cell-wide bridges that may snap after ironing |
 
-![Photo converted to a Perler-color pattern sheet](examples/photo_perler_sheet.png)
-
-![Round-bead preview render](examples/photo_bead_preview.png)
+![狗狗头拼豆图纸：78×51 格，12 色，1829 颗豆](examples/dog_head_sheet.png)
 
 ## Why it's different
 
@@ -79,10 +76,9 @@ python3 scripts/make_bead_pattern.py sprite.png out.png --grid 32x32 --resample 
 # A 15×10 cm object made of 5 mm beads
 python3 scripts/make_bead_pattern.py in.png out.png --physical 15x10
 
-# Optional extras, only when wanted: round-bead preview + shopping list + placement view
+# Optional extras, only when wanted: shopping list + placement view
 python3 scripts/make_bead_pattern.py in.png out.png --palette perler --colors 16 \
-  --min-count 15 --preview out_preview.png \
-  --shopping-list out_list.csv --html out_view.html
+  --min-count 15 --shopping-list out_list.csv --html out_view.html
 ```
 
 Requirements: Python 3 with [Pillow](https://python-pillow.org) (`pip install Pillow`).
