@@ -8,8 +8,6 @@
 npx skills add cup-code/bead-pattern-maker
 ```
 
-> 仓库目前是私有的：这条命令现在只在本机已登录 GitHub 时可用，公开后任何人都能安装。
-
 ## 你会得到什么
 
 | 输出 | 说明 |
